@@ -49,3 +49,11 @@ test("questions prioritised: blocking fields first", () => {
   const r = analyse(vague);
   assert.equal(r.questions[0].priority, 1);
 });
+
+test("same-clause conflicts and plain payment negation", () => {
+  const r = analyse("I need a website by 5 Jan and by 9 Jan. No payment.");
+  assert.ok(!r.confirmed.some((i) => i.field === "deadline"));
+  assert.ok(r.confirmed.some((i) => i.value === "Excluded: Payment"));
+  const b = analyse("Budget ₹10,000 but also $500 for a logo.");
+  assert.ok(!b.confirmed.some((i) => i.field === "budget"));
+});

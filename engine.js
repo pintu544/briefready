@@ -24,7 +24,7 @@ const NEGATION = /\b(no|not|never|without|don't|do not|doesn't|won't|no need for
 const DELIVERABLES = ["landing page", "e-commerce website", "ecommerce website", "online store", "website", "web app",
   "mobile app", "android app", "ios app", "app", "dashboard", "logo", "poster", "brochure", "portfolio", "blog",
   "booking system", "inventory system", "crm", "chatbot", "video", "banner", "flyer", "menu card"];
-const FEATURES = ["contact form", "online payment", "payment gateway", "login", "sign up", "signup", "booking",
+const FEATURES = ["contact form", "online payment", "payment gateway", "payment", "login", "sign up", "signup", "booking",
   "appointment", "gallery", "photo gallery", "blog section", "search", "shopping cart", "cart", "checkout",
   "admin panel", "whatsapp button", "google map", "map", "testimonials", "pricing page", "about page", "home page",
   "services page", "product pages", "products page", "newsletter", "live chat", "chat", "file upload", "upload",
@@ -87,23 +87,31 @@ export function analyse(input) {
     };
 
     for (const d of DELIVERABLES) if (has(lower, d)) { add("deliverable", "Deliverable", cap(d)); break; }
-    for (const f of FEATURES) if (has(lower, f)) add("scope", "Feature", cap(f));
+    const matchedFeatures = FEATURES.filter((f) => has(lower, f))
+      .filter((f, _i, all) => !all.some((other) => other !== f && other.includes(f)));
+    for (const f of matchedFeatures) add("scope", "Feature", cap(f));
     for (const p of PLATFORMS) if (has(lower, p)) add("platform", "Platform", cap(p));
     for (const i of INTEGRATIONS) if (has(lower, i)) add("scope", "Integration", cap(i));
 
     const pages = lower.match(/\b(\d{1,3})\s*(pages?|screens?|products?|items?)\b/);
     if (pages) add("scope", "Scope size", `${pages[1]} ${pages[2]}`);
 
-    const deadline = clause.match(/\b(by|before|deadline(?:\s+is)?[:\s]*|due(?:\s+date)?(?:\s+is)?[:\s]*)\s*(\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*\d{0,4}|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?)/i)
-      || clause.match(/\bwithin\s+(\d+\s*(?:days?|weeks?|months?))/i)
-      || clause.match(/\bin\s+(\d+\s*(?:days?|weeks?|months?))\b/i);
-    if (deadline) add("deadline", "Deadline", deadline[2] || deadline[1]);
-    else if (/\b(asap|urgent|quickly|soon|immediately)\b/i.test(clause))
+    const deadlines = [...clause.matchAll(/\b(?:by|before|deadline(?:\s+is)?[:\s]*|due(?:\s+date)?(?:\s+is)?[:\s]*)\s*(\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*\d{0,4}|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?)/gi)]
+      .map((m) => m[1].trim());
+    if (!deadlines.length) {
+      const rel = clause.match(/\b(?:within|in)\s+(\d+\s*(?:days?|weeks?|months?))\b/i);
+      if (rel) deadlines.push(rel[1]);
+    }
+    for (const d of deadlines) add("deadline", "Deadline", d);
+    if (!deadlines.length && /\b(asap|urgent|quickly|soon|immediately)\b/i.test(clause))
       add("deadline", "Deadline", "Wants it fast — no date given", "unclear", "Urgency without a date cannot be estimated or scheduled.");
 
-    const budget = clause.match(/(?:₹|rs\.?|inr|\$|usd)\s*([\d,]+(?:\.\d+)?\s*(?:k|lakh|lakhs)?)/i)
-      || clause.match(/budget[^0-9]{0,20}([\d,]+(?:\.\d+)?\s*(?:k|lakh|lakhs)?)/i);
-    if (budget) add("budget", "Budget", budget[0].trim());
+    const budgets = [...clause.matchAll(/(?:₹|rs\.?|inr|\$|usd)\s*([\d,]+(?:\.\d+)?\s*(?:k|lakh|lakhs)?)/gi)].map((m) => m[0].trim());
+    if (!budgets.length) {
+      const b = clause.match(/budget[^0-9]{0,20}([\d,]+(?:\.\d+)?\s*(?:k|lakh|lakhs)?)/i);
+      if (b) budgets.push(b[0].trim());
+    }
+    for (const b of budgets) add("budget", "Budget", b);
 
     if (/\b(i|we)\s+(will|can|shall)\s+(provide|share|send|give)\b/i.test(clause) || /\bcontent\s+(is\s+)?ready\b/i.test(clause))
       add("content", "Content", "Client provides content");
