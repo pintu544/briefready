@@ -86,12 +86,13 @@ export function analyse(input) {
       push({ field, label, value, status: s, quote: clause, reason: r });
     };
 
-    for (const d of DELIVERABLES) if (has(lower, d)) { add("deliverable", "Deliverable", cap(d)); break; }
+    const providing = /\b(provide|share|send|give)\b/i.test(clause) && !/\b(need|want|build|make|create|develop|design)\b/i.test(clause);
+    if (!providing) for (const d of DELIVERABLES) if (has(lower, d)) { add("deliverable", "Deliverable", cap(d)); break; }
     const matchedFeatures = FEATURES.filter((f) => has(lower, f))
       .filter((f, _i, all) => !all.some((other) => other !== f && other.includes(f)));
     for (const f of matchedFeatures) add("scope", "Feature", cap(f));
     for (const p of PLATFORMS) if (has(lower, p)) add("platform", "Platform", cap(p));
-    for (const i of INTEGRATIONS) if (has(lower, i)) add("scope", "Integration", cap(i));
+    for (const i of INTEGRATIONS) if (has(lower, i) && !matchedFeatures.some((f) => f.includes(i))) add("scope", "Integration", cap(i));
 
     const pages = lower.match(/\b(\d{1,3})\s*(pages?|screens?|products?|items?)\b/);
     if (pages) add("scope", "Scope size", `${pages[1]} ${pages[2]}`);

@@ -57,3 +57,9 @@ test("same-clause conflicts and plain payment negation", () => {
   const b = analyse("Budget ₹10,000 but also $500 for a logo.");
   assert.ok(!b.confirmed.some((i) => i.field === "budget"));
 });
+
+test("no duplicate integration or provided-asset deliverable", () => {
+  const r = analyse(detailed);
+  assert.ok(!r.confirmed.some((i) => i.value === "Whatsapp"));
+  assert.ok(!r.confirmed.some((i) => i.value === "Logo"));
+});
