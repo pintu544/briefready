@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady — turn vague client requests into evidence-backed briefs</title>
+<meta name="description" content="Paste a vague client request. BriefReady separates Confirmed, Unclear and Missing — every item quoted verbatim — with a deliverables checklist and prioritised client questions. Runs entirely in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">Brief<span>Ready</span></div>
+  <p class="tag">The assumption firewall for freelancers: what the client actually said, what is vague, and what is missing — before you estimate.</p>
+  <p class="privacy">Private by design: analysis runs in your browser. Nothing you paste is sent or stored anywhere.</p>
+</header>
+
+<main>
+  <section class="card">
+    <label for="input"><strong>1. Paste the client's request</strong></label>
+    <textarea id="input" rows="7" maxlength="10000" placeholder="e.g. Hi, I need a modern website for my shop quickly…"></textarea>
+    <div class="row">
+      <button id="analyse" class="primary">Analyse request</button>
+      <span class="samples">Try a sample:
+        <button data-sample="vague">Vague WhatsApp request</button>
+        <button data-sample="detailed">Detailed request</button>
+        <button data-sample="conflict">Conflicting request</button>
+      </span>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+    <div id="readiness" class="readiness" hidden></div>
+  </section>
+
+  <section id="results" hidden>
+    <h2>2. Evidence review</h2>
+    <div class="cols">
+      <div class="col confirmed"><h3>✓ Confirmed <span id="n-confirmed"></span></h3><div id="list-confirmed"></div></div>
+      <div class="col unclear"><h3>? Unclear <span id="n-unclear"></span></h3><div id="list-unclear"></div></div>
+      <div class="col missing"><h3>○ Missing <span id="n-missing"></span></h3><div id="list-missing"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="row spread"><h3>Deliverables checklist <small>(confirmed items only)</small></h3>
+      <button id="copy-checklist">Copy checklist</button></div>
+      <div id="checklist"></div>
+    </div>
+
+    <div class="card">
+      <div class="row spread"><h3>3. Editable brief</h3><button id="copy-brief">Copy brief</button></div>
+      <textarea id="brief" rows="12"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="row spread"><h3>Questions for the client <small>(prioritised — blockers first)</small></h3>
+      <button id="copy-questions">Copy questions</button></div>
+      <textarea id="questions" rows="8"></textarea>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built for CodeCrafters India 2026 by Team Tech Bro (Pintu Kumar). Round 3 improvements named: client-reply merge, Markdown export, Hinglish intake.</p>
+  <p>How it works: deterministic extraction → vague/hedge/conflict withholding → verbatim quote verification → checklist from confirmed only. No assumption is ever generated.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

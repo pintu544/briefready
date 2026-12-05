@@ -1,0 +1,35 @@
+:root{--ink:#17202b;--muted:#5b6b7c;--line:#dbe3ec;--bg:#f4f7fa;--accent:#0f6b4f;--amber:#9a6200;--red:#a33}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header,main,footer{max-width:1100px;margin:0 auto;padding:20px}
+.brand{font-size:34px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--accent)}
+.tag{font-size:18px;max-width:720px;margin:6px 0}
+.privacy{color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;margin-top:8px;resize:vertical}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;padding:10px 22px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.row.spread{justify-content:space-between;margin-top:0}
+.samples{color:var(--muted);font-size:14px}
+.notice{color:var(--amber);min-height:1.2em}
+.readiness{margin-top:10px;font-weight:600}
+.bar{height:10px;background:#e7edf3;border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{background:#fff;border:1px solid var(--line);border-top:5px solid var(--muted);border-radius:14px;padding:14px}
+.col.confirmed{border-top-color:var(--accent)}.col.unclear{border-top-color:#e0a100}.col.missing{border-top-color:var(--red)}
+.col h3{margin:2px 0 10px}.col h3 span{color:var(--muted);font-weight:500}
+.item{border-top:1px solid var(--line);padding:9px 0}
+.item:first-child{border-top:0}
+.item .label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.item .value{font-weight:650}
+.item blockquote{margin:5px 0;padding:6px 10px;border-left:3px solid var(--line);color:#33475e;background:#f8fafc;font-size:14px}
+.item .reason{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px}
+.check{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check small{display:block;color:var(--muted)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.brand{font-size:28px}}
