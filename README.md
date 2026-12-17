@@ -22,4 +22,4 @@ Open `index.html` via any static server. Tests: `node --test` (engine: vague, de
 3. **Hinglish intake** — understand mixed Hindi-English requests while keeping quote verification verbatim.
 
 ## Disclosure
-Built inside the CodeCrafters India 2026 Round 2 window (5–8 Dec 2026) by Team Tech Bro (Pintu Kumar, solo). AI coding assistance (Muse) was used and is disclosed per event rules. No pre-built project code was reused; libraries: none (dependency-free HTML/CSS/ES modules).
+Built inside the CodeCrafters India 2026 Round 2 window (5–8 Dec 2026) by Team Tech Bro (the maintainer, solo). AI coding assistance (Muse) was used and is disclosed per event rules. No pre-built project code was reused; libraries: none (dependency-free HTML/CSS/ES modules).
